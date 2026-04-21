@@ -1,0 +1,20 @@
+#heading 
+{
+    color :red;
+    font-size :24px;
+}
+
+.paragraph
+{
+    color :green;
+}
+    /* <style> 
+        h1 {
+            color : red;
+            font-size: 100px;
+        }
+        p {
+            color :brown;
+        }
+
+    </style> */

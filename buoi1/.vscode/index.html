@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <!--  Thiết lập viewport để đảm bảo trang web hiển thị tốt trên các thiết bị di động -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Giám sát âm thanh</title>
+
+        <!-- Các kiểu dáng CSS để làm đẹp giao diện -->
+        <style>
+            body {
+                font-family: sans-serif;text-align: center; 
+                background: #f8f9fa;
+                color: #333;margin: 0;padding: 0;
+            }
+
+            .box {
+                background: white;display: inline-block;
+                padding: 30px;border-radius: 20px;
+                margin-top: 50px;
+                 box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+                 min-width: 300px;
+            }
+
+            .db {
+                font-size: 70px;color: #e74c3c;
+                font-weight: bold;margin: 10px 0;
+            }
+
+            .amp {
+                font-size: 30px;color: #3498db;
+            }
+
+            hr {
+                border: 0; border-top: 1px solid #eee;margin: 20px 0;
+            }
+        </style>
+    </head>
+
+    <body>
+        <!-- Phần giao diện hiển thị giá trị dB và Biên độ -->
+        <div class="box">
+            <h2>GIÁM SÁT ÂM THANH</h2>
+            <div id="db_val" class="db">65.5</div>
+            <p>Biên độ (Amp): <b id="amp_val" class="amp">1.25</b></p>
+        </div>
+
+        <!-- JavaScript để cập nhật dữ liệu từ server mỗi 500ms -->
+        <script>
+            function updateData() 
+            {   
+                fetch(".vscode/settings.json") // gửi yêu cầu lên server để lấy dữ liệu mới 
+                    .then((res) => res.json()) // chuyển đổi dữ liệu nhận được thành JSON
+                    .then((data) => { // xử lý dữ liệu JSON nhận được từ server
+                        // Cập nhật giá trị dB
+                        document.getElementById("db_val").innerText =
+                            data.dB.toFixed(1) + " dB"; 
+                        // Cập nhật giá trị Biên độ
+                        document.getElementById("amp_val").innerText =
+                            data.amp.toFixed(2);
+
+                        // Nếu dùng ADC:
+                        // document.getElementById('adc_val').innerText = data.adc;
+                    })
+                    .catch((err) => // Nếu có lỗi khi kết nối hoặc xử lý dữ liệu, hiển thị thông báo lỗi
+                        console.log("Đang chờ kết nối từ thiết bị...", err)
+                    );
+            }
+            // Cập nhật dữ liệu mỗi 500ms (delay web 0.5s)
+            setInterval(updateData, 500);
+        </script>
+    </body>
+</html>
